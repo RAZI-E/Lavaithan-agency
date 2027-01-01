@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/download/windows",
+      "destination": "https://catch-clips-proxy.razimusanna5.workers.dev/download/windows"
+    }
+  ]
+}
