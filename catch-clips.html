@@ -119,7 +119,8 @@
             <div>
               <a
                 id="dl-win"
-                href="https://github.com/RAZI-E/catch-clips/releases/latest/download/CatchClips-Setup-1.0.0.exe"
+                href="https://github.com/RAZI-E/Lavaithan-agency/releases/download/v1.0.0/CatchClips-Setup-1.0.0.exe"
+                download="CatchClips-Setup-1.0.0.exe"
                 class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-ember text-surface text-sm font-semibold shadow-lg shadow-ember/25 hover:bg-ink hover:text-canvas transition-colors"
               >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
@@ -131,39 +132,29 @@
             </div>
           </div>
 
-          <!-- macOS Card -->
-          <div class="dl-card rounded-3xl bg-cinema text-canvas border-2 border-cinema shadow-xl shadow-ink/15 p-7 sm:p-8 flex flex-col justify-between">
+          <!-- macOS Card (Coming Soon — no broken download links) -->
+          <div class="dl-card rounded-3xl bg-cinema text-canvas border-2 border-cinema shadow-xl shadow-ink/15 p-7 sm:p-8 flex flex-col justify-between opacity-90">
             <div>
               <div class="flex items-center justify-between mb-6">
-                <div class="p-3 rounded-2xl bg-canvas/10 text-canvas inline-flex items-center justify-center">
+                <div class="p-3 rounded-2xl bg-canvas/10 text-canvas/80 inline-flex items-center justify-center">
                   <!-- Apple / macOS Logo -->
                   <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
                   </svg>
                 </div>
-                <span class="font-mono text-[11px] uppercase tracking-[0.1em] px-3 py-1 rounded-full border-dark-hairline bg-canvas/10 text-canvas/90">macOS · v1.0.0</span>
+                <span class="font-mono text-[11px] uppercase tracking-[0.1em] px-3 py-1 rounded-full border-dark-hairline bg-canvas/10 text-canvas/75">Coming Soon</span>
               </div>
               <h2 class="text-2xl font-semibold tracking-[-0.025em] text-canvas mb-1.5">Catch Clips for macOS</h2>
-              <p class="text-sm text-canvas/65 mb-6">Apple Silicon (M1–M4) &amp; Intel Macs · Premiere Pro CC 2020 or newer · 1-click `.pkg` installer.</p>
+              <p class="text-sm text-canvas/65 mb-6">Apple Silicon (M1–M4) &amp; Intel installer is currently in preparation. Join the list to get notified first.</p>
             </div>
             <div class="space-y-2.5">
               <a
-                id="dl-mac-arm"
-                href="https://github.com/RAZI-E/catch-clips/releases/latest/download/CatchClips-1.0.0-arm64.pkg"
-                class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-canvas text-ink text-sm font-semibold hover:bg-ember hover:text-surface transition-colors"
+                href="mailto:razi@lavaithan.com?subject=Catch%20Clips%20macOS%20Notify%20Me"
+                class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl border-dark-hairline bg-canvas/10 text-canvas text-sm font-medium hover:bg-canvas/20 transition-colors"
               >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
-                </svg>
-                <span>Apple Silicon — M1 / M2 / M3 / M4 (.pkg)</span>
+                <span>Notify Me for macOS</span>
               </a>
-              <a
-                id="dl-mac-intel"
-                href="https://github.com/RAZI-E/catch-clips/releases/latest/download/CatchClips-1.0.0-x86_64.pkg"
-                class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border-dark-hairline text-canvas/85 text-xs font-medium hover:bg-canvas/10 transition-colors"
-              >
-                <span>Intel Mac (.pkg · x86_64)</span>
-              </a>
+              <p class="font-mono text-[11px] text-canvas/50 text-center">Windows version is available now</p>
             </div>
           </div>
         </div>
@@ -454,11 +445,8 @@
 
     fetch(`${API_BASE}/version`).then(r => r.json()).then(v => {
       if (v.download_url_win) {
-        document.getElementById("dl-win").href = v.download_url_win;
-      }
-      if (v.download_url_mac) {
-        document.getElementById("dl-mac-arm").href = v.download_url_mac;
-        document.getElementById("dl-mac-intel").href = v.download_url_mac.replace("arm64", "x86_64");
+        const winEl = document.getElementById("dl-win");
+        if (winEl) winEl.href = v.download_url_win;
       }
     }).catch(() => {});
 
