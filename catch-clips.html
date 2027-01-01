@@ -331,29 +331,46 @@
 
   <script>
     const API_BASE = "https://catch-clips-proxy.razimusanna5.workers.dev";
-    const PADDLE_CLIENT_TOKEN = ""; // Paste Paddle client-side token here
-    const PADDLE_ENV = "sandbox";   // Switch to "production" when live
+    const PADDLE_CLIENT_TOKEN = ""; // Paste Sandbox 'test_...' (or Live 'live_...') client token
+    const PADDLE_ENV = "sandbox";   // Switch to "production" when Live is approved
     const PADDLE_PRICES = {
-      starter: "",
-      creator: "",
-      pro: "",
-      pack_150: "",
-      pack_600: "",
-      pack_2000: "",
+      starter: "pri_01map2b4771d4g761dy1nzevjd", // $19/mo (600 min)
+      creator: "pri_01map2g8edsz5k4pqswd723t9g", // $39/mo (1,800 min)
+      pro: "",       // Add $79/mo price ID (4,800 min)
+      pack_150: "",  // Add $7 one-time price ID (+150 min)
+      pack_600: "",  // Add $22 one-time price ID (+600 min)
+      pack_2000: "", // Add $59 one-time price ID (+2,000 min)
     };
+    let activeUserId = "";
 
     if (PADDLE_CLIENT_TOKEN && window.Paddle) {
       Paddle.Environment.set(PADDLE_ENV);
-      Paddle.Initialize({ token: PADDLE_CLIENT_TOKEN });
+      Paddle.Initialize({
+        token: PADDLE_CLIENT_TOKEN,
+        eventCallback: function (ev) {
+          if (ev && ev.name === "checkout.completed") {
+            const out = document.getElementById("portal-out");
+            if (out) out.textContent = "Payment received! Check your email for your Catch Clips license key (cc_u_...).";
+          }
+        },
+      });
     }
 
     function buy(planKey) {
       const priceId = PADDLE_PRICES[planKey];
-      if (!priceId || !PADDLE_CLIENT_TOKEN || !window.Paddle) {
-        alert("Checkout is almost ready — add your Paddle client token and price IDs in catch-clips.html.");
+      if (!priceId) {
+        alert("This plan is almost ready — add its Paddle price ID in catch-clips.html.");
         return;
       }
-      Paddle.Checkout.open({ items: [{ priceId, quantity: 1 }] });
+      if (!PADDLE_CLIENT_TOKEN || !window.Paddle) {
+        alert("Checkout is almost ready — paste your Paddle client token ('test_...' or 'live_...') in catch-clips.html.");
+        return;
+      }
+      const opts = { items: [{ priceId, quantity: 1 }] };
+      if (activeUserId) {
+        opts.customData = { user_id: activeUserId };
+      }
+      Paddle.Checkout.open(opts);
     }
 
     fetch(`${API_BASE}/version`).then(r => r.json()).then(v => {
@@ -376,6 +393,7 @@
       const r = await fetch(`${API_BASE}/me`, { headers: { Authorization: `Bearer ${key}` } });
       const d = await r.json();
       if (!r.ok) { out.textContent = (d.error && d.error.message) || "Invalid license key."; return; }
+      activeUserId = d.user_id || "";
       out.innerHTML = `Plan: <strong class="text-ink">${d.plan_id}</strong> (${d.subscription_status}) &bull; ` +
         `Minutes left: <strong class="text-ink">${d.minutes_remaining} min</strong> ` +
         `(monthly: ${d.sub_minutes}, top-up: ${d.topup_minutes}) &bull; ` +
