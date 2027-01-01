@@ -160,6 +160,24 @@
           <p class="text-sm sm:text-base text-muted">Zero confusing AI token math. Cancel anytime. Use one license on up to 2 computers (Windows &amp; Mac together).</p>
         </div>
 
+        <!-- FREE 30-MIN TRIAL -->
+        <div class="rounded-3xl bg-parchment/80 border-hairline p-6 sm:p-8 mb-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-lg">
+            <div class="font-mono text-xs uppercase tracking-[0.12em] text-ember mb-1">Free Trial · No Card Required</div>
+            <h3 class="text-xl sm:text-2xl font-semibold text-ink mb-1">Start with 30 free video minutes</h3>
+            <p class="text-sm text-muted">Test Catch Clips on a real podcast in Premiere Pro before you subscribe. One trial per email.</p>
+          </div>
+          <div class="w-full lg:w-auto lg:min-w-[390px]">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input id="trial-email" type="email" placeholder="you@email.com" class="flex-1 px-4 py-3 rounded-full border-hairline bg-surface text-sm text-ink outline-none focus:border-ink" />
+              <button id="btn-trial" type="button" onclick="startFreeTrial()" class="px-6 py-3 rounded-full bg-ember text-surface text-sm font-semibold hover:bg-ink hover:text-canvas transition-colors whitespace-nowrap">
+                Get 30 Free Min
+              </button>
+            </div>
+            <div id="trial-out" class="mt-3 text-xs text-muted"></div>
+          </div>
+        </div>
+
         <div class="grid md:grid-cols-3 gap-6 mb-14">
           <div class="rounded-3xl bg-surface border-hairline p-8 flex flex-col">
             <div class="text-xs uppercase tracking-[0.14em] text-muted mb-2">Starter</div>
@@ -384,6 +402,40 @@
         document.getElementById("dl-mac-intel").href = v.download_url_mac.replace("arm64", "x86_64");
       }
     }).catch(() => {});
+
+    async function startFreeTrial() {
+      const email = document.getElementById("trial-email").value.trim();
+      const out = document.getElementById("trial-out");
+      const btn = document.getElementById("btn-trial");
+      if (!email) { out.textContent = "Enter your email address first."; return; }
+      btn.disabled = true;
+      btn.textContent = "Creating…";
+      out.textContent = "";
+      try {
+        const r = await fetch(`${API_BASE}/trial/start`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        });
+        const d = await r.json();
+        btn.disabled = false;
+        btn.textContent = "Get 30 Free Min";
+        if (!r.ok) {
+          out.textContent = (d.error && d.error.message) || "Could not start trial.";
+          return;
+        }
+        activeUserId = d.user_id || "";
+        out.innerHTML = `<div class="mt-2 p-3 rounded-xl bg-surface border-hairline text-ink">` +
+          `<strong>Your 30-min trial key (save this now):</strong><br/>` +
+          `<code class="font-mono text-[13px] select-all">${d.license_key}</code> ` +
+          `<button type="button" onclick="navigator.clipboard.writeText('${d.license_key}');this.textContent='Copied!';" class="ml-2 px-2.5 py-1 rounded-full bg-ink text-canvas text-[11px]">Copy</button>` +
+          `</div>`;
+      } catch {
+        btn.disabled = false;
+        btn.textContent = "Get 30 Free Min";
+        out.textContent = "Network error — please try again.";
+      }
+    }
 
     async function checkAccount() {
       const key = document.getElementById("key-input").value.trim();
