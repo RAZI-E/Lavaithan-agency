@@ -7,7 +7,7 @@ Lavaithan pairs senior human story editors (zero generic AI auto-clippers) with 
 ## Core Offerings
 
 - [Lavaithan Home](https://lavaithan.com/): Overview, Selected Cuts showcase, 3-step editorial process, pricing calculator, and FAQ.
-- [Catch Clips by Lavaithan](https://lavaithan.com/catch-clips.html): Adobe Premiere Pro plugin finding viral clips in 10% of the video length. Native Windows (.exe) & macOS (.pkg) installers. Minute-based plans: Starter ($19/mo · 600 min), Creator ($39/mo · 1,800 min), Pro ($79/mo · 4,800 min), plus non-expiring top-up packs ($7 / $22 / $59).
+- [Catch Clips by Lavaithan](https://lavaithan.com/catch-clips.html): Adobe Premiere Pro plugin finding viral clips in 10% of the video length (59:24 podcast analyzed in 44s). Windows 10/11 installer available now (macOS coming soon). 30-min free trial, minute-based plans: Starter ($19/mo · 600 min), Creator ($39/mo · 1,800 min), Pro ($79/mo · 4,800 min), plus non-expiring top-up packs ($7 / $22 / $59).
 - [Full Service & Pricing Guide](https://lavaithan.com/llms-full.txt): Complete breakdown of monthly plans, pay-per-video styles, volume discounts, add-ons, and FAQs.
 
 ## Quick Facts

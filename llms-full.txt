@@ -39,3 +39,41 @@ Lavaithan converts long-form footage—YouTube videos, podcasts, keynotes, produ
 - **Can I start with Pay Per Video and switch to a subscription later?** Yes. Creators often test with 3–5 Pay-Per-Video Shorts before moving to Starter or Growth.
 - **Do I own 100% of the final Shorts and source files?** Yes. You retain 100% ownership, and all music/SFX are commercially licensed for monetized YouTube, Instagram, and TikTok channels.
 - **How can I reach the studio directly?** Email `razi@lavaithan.com` (replies within 2 hours during studio hours).
+
+---
+
+## Catch Clips by Lavaithan (Adobe Premiere Pro Plugin)
+
+> URL: `https://lavaithan.com/catch-clips.html` · Direct Windows Download: `https://lavaithan.com/download/windows`
+
+**Catch Clips** is Lavaithan's first software product: a native Adobe Premiere Pro plugin that finds high-retention viral moments from long podcasts, interviews, and YouTube videos directly on your timeline.
+
+### The 10% Rule (Measured Performance)
+Catch Clips scans **0% to 100%** of a video in **under 10% of its total length**:
+- **59:24 podcast** analyzed in **44 seconds** (`1.24%` of duration)
+- **32:10 raw video** processed end-to-end (audio + transcription + clip scoring) in **49 seconds** (`2.54%` of duration)
+
+### Platform & Installation
+- **Windows 10 / 11:** 1-click installer available now. Automatically installs directly into Adobe Premiere Pro (**Window > Extensions > Catch Clips**) with no manual folder copying, Python, or FFmpeg setup required.
+- **macOS (Apple Silicon & Intel):** Coming soon.
+- **Compatibility:** Adobe Premiere Pro CC 2020 or newer. One license works on up to **2 computers**.
+- **Privacy:** Full video files stay strictly local on the editor's computer; only compressed audio is sent securely over HTTPS for transcription and timestamp detection.
+
+### Catch Clips Minute-Based Pricing
+A 15-minute video uses 15 video minutes (no confusing AI token math):
+- **Free Trial — $0:** 30 free video minutes (one-time per email, no credit card required).
+- **Starter — $19/month:** 600 video minutes/month (10 hours).
+- **Creator — $39/month** *(Most Popular)*: 1,800 video minutes/month (30 hours).
+- **Pro / Agency — $79/month:** 4,800 video minutes/month (80 hours) + priority support.
+
+**One-Time Top-Up Packs (Never Expire):**
+- **+150 minutes:** `$7` (`$0.047/min`)
+- **+600 minutes:** `$22` (`$0.037/min`)
+- **+2,000 minutes:** `$59` (`$0.030/min`)
+
+### Who Should Use Catch Clips vs Lavaithan Studio?
+- **Use Catch Clips ($19+/mo)** if you already edit in Adobe Premiere Pro and want to find viral moments in ~1 minute instead of scrubbing hours of footage.
+- **Use Lavaithan Studio ($45/short or $1,200+/mo)** if you want senior human editors to handle everything end-to-end and deliver finished 9:16 4K Shorts, Reels, and TikToks in 48 hours.
+
+### Catch Clips Refund Policy
+First-time subscriptions include a **7-day refund guarantee** (provided fewer than 120 video minutes have been used). Unused one-time minute packs are refundable within 7 days. Contact `razi@lavaithan.com`.
