@@ -369,9 +369,7 @@
               <p class="text-sm text-muted mb-6">Windows 10 / 11</p>
             </div>
             <div>
-              <a id="dl-win"
-                href="/download/windows"
-                download="CatchClips-Setup-1.0.0.exe"
+              <a id="dl-win" href="/download/windows" download="CatchClips-Setup-1.0.0.exe"
                 class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-ember text-surface text-sm font-semibold shadow-lg shadow-ember/25 hover:bg-ink hover:text-canvas transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
                   aria-hidden="true">
@@ -716,15 +714,15 @@
 
   <script>
     const API_BASE = "https://catch-clips-proxy.razimusanna5.workers.dev";
-    const PADDLE_CLIENT_TOKEN = "test_dd6ef424d3d22c68a58e4e2a32b"; // Paddle Sandbox client token
-    const PADDLE_ENV = "sandbox";   // Switch to "production" when Live is approved
+    const PADDLE_CLIENT_TOKEN = "live_2fae0bd5785872be21a491b0c4a"; // Paddle Live client token (Catch Clips Web)
+    const PADDLE_ENV = "production";
     const PADDLE_PRICES = {
-      starter: "pri_01mb9g2zye2peh6nwd9pkw4axd",   // $19/mo (600 min)
-      creator: "pri_01mb9g30j7g3vcm417f4maswyc",   // $39/mo (1,800 min)
-      pro: "pri_01mb9g31634zvev83j2g2amqyd",       // $79/mo (4,800 min)
-      pack_150: "pri_01mb9g31s5ppc6ng3k2hqmm31v",  // $7 one-time (+150 min)
-      pack_600: "pri_01mb9g32gmddgpqcn70crprfza",  // $22 one-time (+600 min)
-      pack_2000: "pri_01mb9g33z7eew7v1prtw5zehq4", // $59 one-time (+2,000 min)
+      starter: "pri_01mb9h7dckjmma8hge0qrw90v9",   // $19/mo (600 min)
+      creator: "pri_01mb9h8qshkdnxyvr0qypegxsx",   // $39/mo (1,800 min)
+      pro: "pri_01mb9h9y98n3wjp2qs9vphthxc",       // $79/mo (4,800 min)
+      pack_150: "pri_01mb9hb9pp065vkaf7d2qvm7db",  // $7 one-time (+150 min)
+      pack_600: "pri_01mb9hcer9haggktmgg2dpntey",  // $22 one-time (+600 min)
+      pack_2000: "pri_01mb9hdvvq3b1n5wfkq8jfmmb1", // $59 one-time (+2,000 min)
     };
     let activeUserId = "";
 
